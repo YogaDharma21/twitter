@@ -1,14 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 import { RegistrationDTO } from './dto/register';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
-
+import { SignInDTO } from './dto/sign_in';
+import * as bcrypt from 'bcrypt';
+import { AuthService } from 'src/auth/auth.service';
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
+    private authService: AuthService,
   ) {}
   async create(regDTO: RegistrationDTO) {
     const newUser = this.userRepository.create();
@@ -20,5 +23,19 @@ export class UserService {
       username: result.username,
       email: result.email,
     };
+  }
+
+  async findByUsernamePassword(username: string, password: string) {
+    const user = await this.userRepository.findOneBy({ username: username });
+    if (!user) {
+      return null;
+    }
+
+    const isMatched = bcrypt.compareSync(password, user.password);
+    if (!isMatched) {
+      return null;
+    }
+
+    return this.authService.generateToken(user.id, user.username);
   }
 }

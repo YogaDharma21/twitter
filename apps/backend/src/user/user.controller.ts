@@ -8,12 +8,14 @@ import {
   Delete,
   HttpException,
   HttpStatus,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { RegistrationDTO } from './dto/register';
 import * as bcrypt from 'bcrypt';
 import { QueryFailedError } from 'typeorm';
 import { SkipAuth } from 'src/core/decorators/skip_auth';
+import { SignInDTO } from './dto/sign_in';
 
 @Controller('users')
 export class UserController {
@@ -41,5 +43,21 @@ export class UserController {
       }
       throw error;
     }
+  }
+
+  @Post('/sign-in')
+  @SkipAuth()
+  async signIn(@Body() signInDTO: SignInDTO) {
+    const res = await this.userService.findByUsernamePassword(
+      signInDTO.username,
+      signInDTO.password,
+    );
+    if (res == null) {
+      throw new UnauthorizedException('Invalid username or password');
+    }
+
+    return {
+      token: res,
+    };
   }
 }
