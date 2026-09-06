@@ -9,6 +9,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { SnakeNamingStrategy } from 'typeorm-naming-strategies';
 import { AuthService } from './auth/auth.service';
 import { AuthModule } from './auth/auth.module';
+import { UserModule } from './user/user.module';
+import { User } from './user/entities/user.entity';
 
 @Module({
   imports: [
@@ -47,10 +49,13 @@ import { AuthModule } from './auth/auth.module';
           synchronize: cfg?.synchronize,
           schema: 'twitter',
           namingStrategy: new SnakeNamingStrategy(),
+          entities: [User],
+          autoLoadEntities: true,
         };
       },
     }),
     AuthModule,
+    UserModule,
   ],
   controllers: [AppController],
   providers: [AppService, AuthService],

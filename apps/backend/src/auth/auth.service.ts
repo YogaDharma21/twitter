@@ -9,7 +9,7 @@ export class AuthService {
 
   constructor(jwtService: JwtService, configService: ConfigService) {
     this.jwtService = jwtService;
-    this.jwtSecret = configService.get('jwt.secret');
+    this.jwtSecret = configService.get<string>('jwt.secret')!;
   }
 
   generateToken(id: number, username: string) {
