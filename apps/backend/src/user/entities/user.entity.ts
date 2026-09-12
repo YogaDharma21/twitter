@@ -1,4 +1,11 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  JoinTable,
+  ManyToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('users')
 export class User {
@@ -33,4 +40,23 @@ export class User {
     nullable: true,
   })
   deletedAt: Date;
+
+  @ManyToMany(() => User, (user) => user.followers)
+  @JoinTable({
+    name: 'relations',
+    joinColumns: [
+      {
+        name: 'follower_id',
+      },
+    ],
+    inverseJoinColumns: [
+      {
+        name: 'following_id',
+      },
+    ],
+  })
+  following: User[];
+
+  @ManyToMany(() => User, (user) => user.following)
+  followers: User[];
 }

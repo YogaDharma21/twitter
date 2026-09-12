@@ -1,0 +1,27 @@
+meta {
+  name: Follow A User
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BACKEND}}/v1/users/follow
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJ5b2dhYWFhYSIsImlhdCI6MTc4OTE4MzI4MSwiZXhwIjoxNzg5MTg2ODgxLCJhdWQiOiJ0d2l0dGVyLWFwaSIsImlzcyI6InR3aXR0ZXItYXBpIn0.31dT3gcGSwAg4pDDRX0RvM4wRoC_eSNZZVFOpEQ9sEs
+}
+
+body:json {
+  {
+    "userId": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

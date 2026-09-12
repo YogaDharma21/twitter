@@ -9,6 +9,7 @@ import {
   HttpException,
   HttpStatus,
   UnauthorizedException,
+  Req,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { RegistrationDTO } from './dto/register';
@@ -16,6 +17,8 @@ import * as bcrypt from 'bcrypt';
 import { QueryFailedError } from 'typeorm';
 import { SkipAuth } from 'src/core/decorators/skip_auth';
 import { SignInDTO } from './dto/sign_in';
+import { FollowUserDTO } from './dto/follow';
+import { AuthenticatedRequest } from 'src/core/request/authenticated_request';
 
 @Controller('users')
 export class UserController {
@@ -58,6 +61,32 @@ export class UserController {
 
     return {
       token: res,
+    };
+  }
+
+  @Post('/follow')
+  async follow(
+    @Body() newFollowDTO: FollowUserDTO,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const followerId = req.user.id;
+    const followingId = newFollowDTO.userId;
+    try {
+      await this.userService.follow(followerId, followingId);
+    } catch (error) {
+      if (error instanceof QueryFailedError) {
+        const { code } = error.driverError;
+        switch (code) {
+          case '23505':
+            throw new HttpException('user id not found', HttpStatus.CONFLICT);
+          default:
+            console.error(error);
+        }
+      }
+      throw error;
+    }
+    return {
+      messages: 'Successfully followed user with id ' + followingId,
     };
   }
 }

@@ -38,4 +38,11 @@ export class UserService {
 
     return this.authService.generateToken(user.id, user.username);
   }
+
+  async follow(followerId: number, followingId: number) {
+    return await this.userRepository.query(
+      'INSERT INTO twitter.relations(follower_id, following_id) VALUES ($1, $2)',
+      [followerId, followingId],
+    );
+  }
 }
