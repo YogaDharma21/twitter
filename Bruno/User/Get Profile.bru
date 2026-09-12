@@ -1,0 +1,21 @@
+meta {
+  name: Get Profile
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{BACKEND}}/v1/users/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJ5b2dhYWFhYSIsImlhdCI6MTc4OTE5MTgxMCwiZXhwIjoxNzg5MTk1NDEwLCJhdWQiOiJ0d2l0dGVyLWFwaSIsImlzcyI6InR3aXR0ZXItYXBpIn0.Qikk6UKzH2yh6rur00FfGhd1BjwgmRBgBC6ei6cY1Yk
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

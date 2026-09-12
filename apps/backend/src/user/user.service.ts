@@ -52,4 +52,34 @@ export class UserService {
       [followerId, followingId],
     );
   }
+
+  async getProfileById(userId: number) {
+    const user = await this.userRepository.findOneBy({ id: userId });
+    const followerCount = await this.getFollowerCount(userId);
+    const followingCount = await this.getFollowingCount(userId);
+    console.log(user, followerCount, followingCount);
+    return {
+      username: user?.username,
+      email: user?.email,
+      createdAt: user?.createdAt,
+      followerCount,
+      followingCount,
+    };
+  }
+
+  async getFollowerCount(userId: number) {
+    const result = await this.userRepository.query(
+      'SELECT COUNT(follower_id) FROM twitter.relations WHERE follower_id = $1',
+      [userId],
+    );
+    return result[0].count;
+  }
+
+  async getFollowingCount(userId: number) {
+    const result = await this.userRepository.query(
+      'SELECT COUNT(following_id) FROM twitter.relations WHERE following_id = $1',
+      [userId],
+    );
+    return result[0].count;
+  }
 }

@@ -73,7 +73,7 @@ export class UserController {
     const followerId = req.user.id;
     const followingId = newFollowDTO.userId;
 
-    if(followerId === followingId) {
+    if (followerId === followingId) {
       throw new HttpException(
         'You cannot follow/unfollow yourself',
         HttpStatus.BAD_REQUEST,
@@ -87,12 +87,12 @@ export class UserController {
         const { code } = error.driverError;
         switch (code) {
           case '23505':
-            throw new HttpException('user already following user', HttpStatus.CONFLICT);
-          case '23503':
             throw new HttpException(
-              'user id not found',
+              'user already following user',
               HttpStatus.CONFLICT,
             );
+          case '23503':
+            throw new HttpException('user id not found', HttpStatus.CONFLICT);
           default:
             console.error(error);
         }
@@ -112,7 +112,7 @@ export class UserController {
     const followerId = req.user.id;
     const followingId = newUnfollowDTO.userId;
 
-    if(followerId === followingId) {
+    if (followerId === followingId) {
       throw new HttpException(
         'You cannot follow/unfollow yourself',
         HttpStatus.BAD_REQUEST,
@@ -121,7 +121,7 @@ export class UserController {
 
     try {
       const result = await this.userService.unfollow(followerId, followingId);
-      if(result[1] === 0) {
+      if (result[1] === 0) {
         throw new HttpException(
           'You are not following this user',
           HttpStatus.BAD_REQUEST,
@@ -132,12 +132,12 @@ export class UserController {
         const { code } = error.driverError;
         switch (code) {
           case '23505':
-            throw new HttpException('user already following user', HttpStatus.CONFLICT);
-          case '23503':
             throw new HttpException(
-              'user id not found',
+              'user already following user',
               HttpStatus.CONFLICT,
             );
+          case '23503':
+            throw new HttpException('user id not found', HttpStatus.CONFLICT);
           default:
             console.error(error);
         }
@@ -147,5 +147,30 @@ export class UserController {
     return {
       messages: 'Successfully unfollowed user with id ' + followingId,
     };
+  }
+
+  @Get('/me')
+  async getMyProfile(@Req() req: AuthenticatedRequest) {
+    const currentUserId = req.user.id;
+    try {
+      return await this.userService.getProfileById(currentUserId);
+    } catch (error) {
+      if (error instanceof QueryFailedError) {
+        const { code } = error.driverError;
+        switch (code) {
+          case '23505':
+            throw new HttpException(
+              'user already following user',
+              HttpStatus.CONFLICT,
+            );
+          case '23503':
+            throw new HttpException('user id not found', HttpStatus.CONFLICT);
+          default:
+            console.error(error);
+        }
+      }
+      throw error;
+    }
+
   }
 }
