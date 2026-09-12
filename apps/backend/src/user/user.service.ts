@@ -45,4 +45,11 @@ export class UserService {
       [followerId, followingId],
     );
   }
+
+  async unfollow(followerId: number, followingId: number) {
+    return await this.userRepository.query(
+      'DELETE FROM twitter.relations WHERE follower_id = $1 AND following_id = $2',
+      [followerId, followingId],
+    );
+  }
 }

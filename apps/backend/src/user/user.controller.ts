@@ -19,6 +19,7 @@ import { SkipAuth } from 'src/core/decorators/skip_auth';
 import { SignInDTO } from './dto/sign_in';
 import { FollowUserDTO } from './dto/follow';
 import { AuthenticatedRequest } from 'src/core/request/authenticated_request';
+import { UnfollowDTO } from './dto/unfollow';
 
 @Controller('users')
 export class UserController {
@@ -74,7 +75,7 @@ export class UserController {
 
     if(followerId === followingId) {
       throw new HttpException(
-        'You cannot follow yourself',
+        'You cannot follow/unfollow yourself',
         HttpStatus.BAD_REQUEST,
       );
     }
@@ -86,10 +87,10 @@ export class UserController {
         const { code } = error.driverError;
         switch (code) {
           case '23505':
-            throw new HttpException('user id not found', HttpStatus.CONFLICT);
+            throw new HttpException('user already following user', HttpStatus.CONFLICT);
           case '23503':
             throw new HttpException(
-              'user already following user',
+              'user id not found',
               HttpStatus.CONFLICT,
             );
           default:
@@ -100,6 +101,51 @@ export class UserController {
     }
     return {
       messages: 'Successfully followed user with id ' + followingId,
+    };
+  }
+
+  @Post('/unfollow')
+  async unfollow(
+    @Body() newUnfollowDTO: UnfollowDTO,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const followerId = req.user.id;
+    const followingId = newUnfollowDTO.userId;
+
+    if(followerId === followingId) {
+      throw new HttpException(
+        'You cannot follow/unfollow yourself',
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    try {
+      const result = await this.userService.unfollow(followerId, followingId);
+      if(result[1] === 0) {
+        throw new HttpException(
+          'You are not following this user',
+          HttpStatus.BAD_REQUEST,
+        );
+      }
+    } catch (error) {
+      if (error instanceof QueryFailedError) {
+        const { code } = error.driverError;
+        switch (code) {
+          case '23505':
+            throw new HttpException('user already following user', HttpStatus.CONFLICT);
+          case '23503':
+            throw new HttpException(
+              'user id not found',
+              HttpStatus.CONFLICT,
+            );
+          default:
+            console.error(error);
+        }
+      }
+      throw error;
+    }
+    return {
+      messages: 'Successfully unfollowed user with id ' + followingId,
     };
   }
 }

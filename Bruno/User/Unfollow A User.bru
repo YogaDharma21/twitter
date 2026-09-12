@@ -1,0 +1,27 @@
+meta {
+  name: Unfollow A User
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BACKEND}}/v1/users/unfollow
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJqb2hubiIsImlhdCI6MTc4OTE4OTM1MywiZXhwIjoxNzg5MTkyOTUzLCJhdWQiOiJ0d2l0dGVyLWFwaSIsImlzcyI6InR3aXR0ZXItYXBpIn0.vfBZXOmVdwBPPcI9n1nlgqR6sR1u4hTqevK2kHJtbRc
+}
+
+body:json {
+  {
+    "userId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
