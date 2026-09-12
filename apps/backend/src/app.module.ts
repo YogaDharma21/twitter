@@ -11,6 +11,7 @@ import { AuthService } from './auth/auth.service';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { User } from './user/entities/user.entity';
+import { CoreModule } from './core/core.module';
 
 @Module({
   imports: [
@@ -56,6 +57,7 @@ import { User } from './user/entities/user.entity';
     }),
     AuthModule,
     UserModule,
+    CoreModule,
   ],
   controllers: [AppController],
   providers: [AppService, AuthService],

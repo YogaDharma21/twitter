@@ -71,6 +71,14 @@ export class UserController {
   ) {
     const followerId = req.user.id;
     const followingId = newFollowDTO.userId;
+
+    if(followerId === followingId) {
+      throw new HttpException(
+        'You cannot follow yourself',
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
     try {
       await this.userService.follow(followerId, followingId);
     } catch (error) {
@@ -79,6 +87,11 @@ export class UserController {
         switch (code) {
           case '23505':
             throw new HttpException('user id not found', HttpStatus.CONFLICT);
+          case '23503':
+            throw new HttpException(
+              'user already following user',
+              HttpStatus.CONFLICT,
+            );
           default:
             console.error(error);
         }
