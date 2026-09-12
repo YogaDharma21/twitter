@@ -12,6 +12,8 @@ import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { User } from './user/entities/user.entity';
 import { CoreModule } from './core/core.module';
+import { PostModule } from './post/post.module';
+import { Post } from './post/entities/post.entity';
 
 @Module({
   imports: [
@@ -50,7 +52,7 @@ import { CoreModule } from './core/core.module';
           synchronize: cfg?.synchronize,
           schema: 'twitter',
           namingStrategy: new SnakeNamingStrategy(),
-          entities: [User],
+          entities: [User, Post],
           autoLoadEntities: true,
         };
       },
@@ -58,6 +60,7 @@ import { CoreModule } from './core/core.module';
     AuthModule,
     UserModule,
     CoreModule,
+    PostModule,
   ],
   controllers: [AppController],
   providers: [AppService, AuthService],
