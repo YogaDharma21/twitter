@@ -6,6 +6,8 @@ import { Repository } from 'typeorm';
 import { SignInDTO } from './dto/sign_in';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from 'src/auth/auth.service';
+import { PageMetaDTO } from 'src/core/request/meta';
+
 @Injectable()
 export class UserService {
   constructor(
@@ -69,7 +71,7 @@ export class UserService {
 
   async getFollowerCount(userId: number) {
     const result = await this.userRepository.query(
-      'SELECT COUNT(follower_id) FROM twitter.relations WHERE follower_id = $1',
+      'SELECT COUNT(following_id) FROM twitter.relations WHERE following_id = $1',
       [userId],
     );
     return result[0].count;
@@ -77,9 +79,35 @@ export class UserService {
 
   async getFollowingCount(userId: number) {
     const result = await this.userRepository.query(
-      'SELECT COUNT(following_id) FROM twitter.relations WHERE following_id = $1',
+      'SELECT COUNT(follower_id) FROM twitter.relations WHERE follower_id = $1',
       [userId],
     );
     return result[0].count;
+  }
+
+  async getFollowers(userId: number, pageMeta: PageMetaDTO) {
+    let query = this.userRepository.createQueryBuilder('users');
+    query
+      .select()
+      .innerJoin('relations', 'r', 'users.id = r.follower_id')
+      .skip((pageMeta.page - 1) * pageMeta.limit)
+      .take(pageMeta.limit)
+      .where('r.following_id = :id', { id: userId });
+
+    const result = await query.getMany();
+    return result;
+  }
+
+  async getFollowings(userId: number, pageMeta: PageMetaDTO) {
+    let query = this.userRepository.createQueryBuilder('users');
+    query
+      .select()
+      .innerJoin('relations', 'r', 'users.id = r.following_id')
+      .skip((pageMeta.page - 1) * pageMeta.limit)
+      .take(pageMeta.limit)
+      .where('r.follower_id = :id', { id: userId });
+
+    const result = await query.getMany();
+    return result;
   }
 }

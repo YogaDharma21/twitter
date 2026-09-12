@@ -10,6 +10,7 @@ import {
   HttpStatus,
   UnauthorizedException,
   Req,
+  Query,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { RegistrationDTO } from './dto/register';
@@ -20,6 +21,7 @@ import { SignInDTO } from './dto/sign_in';
 import { FollowUserDTO } from './dto/follow';
 import { AuthenticatedRequest } from 'src/core/request/authenticated_request';
 import { UnfollowDTO } from './dto/unfollow';
+import { PageMetaDTO } from 'src/core/request/meta';
 
 @Controller('users')
 export class UserController {
@@ -171,6 +173,39 @@ export class UserController {
       }
       throw error;
     }
+  }
 
+  @Get('/followers')
+  async getMyFollowers(@Query() query: PageMetaDTO, @Req() req: AuthenticatedRequest) {
+    const currentUserId = req.user.id;
+    try {
+      const result = await this.userService.getFollowers(currentUserId, query);
+      return result.map((u) => {
+        return {
+          email: u.email,
+          username: u.username,
+        };
+      });
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  @Get('/followings')
+  async getMyFollowings(@Query() query: PageMetaDTO, @Req() req: AuthenticatedRequest) {
+    const currentUserId = req.user.id;
+    try {
+      const result = await this.userService.getFollowings(currentUserId, query);
+      return result.map((u) => {
+        return {
+          email: u.email,
+          username: u.username,
+        };
+      });
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
   }
 }

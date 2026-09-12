@@ -1,0 +1,26 @@
+meta {
+  name: Get My Followers
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{BACKEND}}/v1/users/followers?page=1&limit=1
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 1
+}
+
+auth:bearer {
+  token: {{JWT}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
