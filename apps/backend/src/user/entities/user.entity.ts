@@ -1,9 +1,11 @@
+import { Post } from 'src/post/entities/post.entity';
 import {
   Column,
   Entity,
   JoinColumn,
   JoinTable,
   ManyToMany,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
@@ -40,6 +42,9 @@ export class User {
     nullable: true,
   })
   deletedAt: Date;
+
+  @OneToMany(() => Post, (post) => post.author)
+  posts: Post[];
 
   @ManyToMany(() => User, (user) => user.followers)
   @JoinTable({

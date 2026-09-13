@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { User } from 'src/user/entities/user.entity';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('posts')
 export class Post {
@@ -10,6 +11,9 @@ export class Post {
 
   @Column({ nullable: false, default: 0 })
   likesCount: number;
+
+  @ManyToOne(() => User, (user) => user.posts)
+  author: number;
 
   @Column({
     type: 'timestamptz',
