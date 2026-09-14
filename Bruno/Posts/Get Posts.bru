@@ -1,0 +1,26 @@
+meta {
+  name: Get Posts
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BACKEND}}/v1/posts/feed?page=1&limit=2
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 2
+}
+
+auth:bearer {
+  token: {{JWT}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

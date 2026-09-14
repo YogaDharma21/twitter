@@ -1,5 +1,12 @@
 import { User } from 'src/user/entities/user.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinTable,
+  ManyToMany,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('posts')
 export class Post {
@@ -31,4 +38,12 @@ export class Post {
 
   @Column({ type: 'timestamptz', nullable: true })
   deletedAt: number;
+
+  @ManyToMany(() => User, (user) => user.feed)
+  @JoinTable({
+    name: 'feeds',
+    joinColumns: [{ name: 'post_id' }],
+    inverseJoinColumns: [{ name: 'user_id' }],
+  })
+  viewers: User[];
 }

@@ -64,4 +64,7 @@ export class User {
 
   @ManyToMany(() => User, (user) => user.following)
   followers: User[];
+
+  @ManyToMany(() => Post, (post) => post.viewers)
+  feed: Post[];
 }

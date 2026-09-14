@@ -7,11 +7,13 @@ import {
   Param,
   Delete,
   Req,
+  Query,
 } from '@nestjs/common';
 import { PostService } from './post.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { UpdatePostDto } from './dto/update-post.dto';
 import { AuthenticatedRequest } from 'src/core/request/authenticated_request';
+import { PageMetaDTO } from 'src/core/request/meta';
 
 @Controller('posts')
 export class PostController {
@@ -34,6 +36,22 @@ export class PostController {
       };
     } catch (error) {
       console.log(error);
+      throw error;
+    }
+  }
+
+  @Get('/feed')
+  async getFeed(
+    @Query() query: PageMetaDTO,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const userId = req.user.id;
+    try {
+      const result = await this.postService.getFeed(userId, query);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
     }
   }
 }
