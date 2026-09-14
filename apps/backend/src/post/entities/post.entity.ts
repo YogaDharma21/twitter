@@ -46,4 +46,12 @@ export class Post {
     inverseJoinColumns: [{ name: 'user_id' }],
   })
   viewers: User[];
+
+  @ManyToMany(() => User, (user) => user.likes)
+  @JoinTable({
+    name: 'liked_posts',
+    joinColumns: [{ name: 'post_id' }],
+    inverseJoinColumns: [{ name: 'user_id' }],
+  })
+  likedBy: User[];
 }

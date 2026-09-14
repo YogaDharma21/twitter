@@ -41,13 +41,40 @@ export class PostController {
   }
 
   @Get('/feed')
-  async getFeed(
-    @Query() query: PageMetaDTO,
+  async getFeed(@Query() query: PageMetaDTO, @Req() req: AuthenticatedRequest) {
+    const userId = req.user.id;
+    try {
+      const result = await this.postService.getFeed(userId, query);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  @Post('/:id/like')
+  async likePost(
+    @Param('id') postId: string,
     @Req() req: AuthenticatedRequest,
   ) {
     const userId = req.user.id;
     try {
-      const result = await this.postService.getFeed(userId, query);
+      const result = await this.postService.likePost(Number(postId), userId);
+      return result;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  @Post('/:id/unlike')
+  async unlikePost(
+    @Param('id') postId: string,
+    @Req() req: AuthenticatedRequest,
+  ) {
+    const userId = req.user.id;
+    try {
+      const result = await this.postService.unlikePost(Number(postId), userId);
       return result;
     } catch (error) {
       console.log(error);

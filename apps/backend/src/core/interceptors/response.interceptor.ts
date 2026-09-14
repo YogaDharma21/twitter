@@ -43,7 +43,7 @@ export class ResponseInterceptor<T> implements NestInterceptor<T, Response<T>> {
   }
   handleFailure(err: Error) {
     return throwError(() => {
-      let respErr: ResponseError = {
+      const respErr: ResponseError = {
         code: 500,
         kind: err.name,
         text: err.message,

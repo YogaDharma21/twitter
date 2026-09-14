@@ -5,14 +5,14 @@ meta {
 }
 
 get {
-  url: {{BACKEND}}/v1/posts/feed?page=1&limit=2
+  url: {{BACKEND}}/v1/posts/feed?page=1&limit=10
   body: none
   auth: bearer
 }
 
 params:query {
   page: 1
-  limit: 2
+  limit: 10
 }
 
 auth:bearer {

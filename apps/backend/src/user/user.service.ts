@@ -86,7 +86,7 @@ export class UserService {
   }
 
   async getFollowers(userId: number, pageMeta: PageMetaDTO) {
-    let query = this.userRepository.createQueryBuilder('users');
+    const query = this.userRepository.createQueryBuilder('users');
     query
       .select()
       .innerJoin('relations', 'r', 'users.id = r.follower_id')
@@ -99,7 +99,7 @@ export class UserService {
   }
 
   async getFollowings(userId: number, pageMeta: PageMetaDTO) {
-    let query = this.userRepository.createQueryBuilder('users');
+    const query = this.userRepository.createQueryBuilder('users');
     query
       .select()
       .innerJoin('relations', 'r', 'users.id = r.following_id')

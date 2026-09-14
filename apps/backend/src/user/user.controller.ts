@@ -176,7 +176,10 @@ export class UserController {
   }
 
   @Get('/followers')
-  async getMyFollowers(@Query() query: PageMetaDTO, @Req() req: AuthenticatedRequest) {
+  async getMyFollowers(
+    @Query() query: PageMetaDTO,
+    @Req() req: AuthenticatedRequest,
+  ) {
     const currentUserId = req.user.id;
     try {
       const result = await this.userService.getFollowers(currentUserId, query);
@@ -193,7 +196,10 @@ export class UserController {
   }
 
   @Get('/followings')
-  async getMyFollowings(@Query() query: PageMetaDTO, @Req() req: AuthenticatedRequest) {
+  async getMyFollowings(
+    @Query() query: PageMetaDTO,
+    @Req() req: AuthenticatedRequest,
+  ) {
     const currentUserId = req.user.id;
     try {
       const result = await this.userService.getFollowings(currentUserId, query);

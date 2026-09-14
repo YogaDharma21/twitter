@@ -1,0 +1,25 @@
+meta {
+  name: Unlike Post
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BACKEND}}/v1/posts/:id/unlike
+  body: none
+  auth: bearer
+}
+
+params:path {
+  id: 8
+}
+
+auth:bearer {
+  token: {{JWT}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
